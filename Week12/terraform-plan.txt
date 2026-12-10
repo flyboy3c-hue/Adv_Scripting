@@ -1,0 +1,8 @@
+data.aws_iam_role.lab_role: Reading...
+data.aws_iam_role.lab_role: Read complete after 0s [id=LabRole]
+aws_lambda_function.Jeff_lambda: Refreshing state... [id=jeff_stopEC2]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
