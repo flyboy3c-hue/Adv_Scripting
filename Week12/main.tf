@@ -7,11 +7,18 @@ terraform {
   }
 
   required_version = ">= 0.14.9"
+
+  cloud {
+    organization = "Jeffrey-Hildebrand"
+
+    workspaces {
+      name = "Jeffrey-Week12"
+    }
+  }
 }
 
 provider "aws" {
-  profile = "default"
-  region  = "us-east-1"
+  region = "us-east-1"
 }
 
 data "aws_iam_role" "lab_role" {
