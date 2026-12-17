@@ -1,0 +1,17 @@
+Week 13 - Step 3: Azure Python API Reference
+
+1. Which Python library do you need to install to deploy an Application Service in Azure?
+   azure-mgmt-web  (pip3 install azure-mgmt-web)
+   It provides WebSiteManagementClient, the management client for Azure App Service.
+
+2. Which function in this module do you need to use to create a new application?
+   WebSiteManagementClient.web_apps.begin_create_or_update(resource_group_name, name, site_envelope)
+   (The App Service plan it runs on is created with app_service_plans.begin_create_or_update.)
+
+3. Which Python library do you need to install to create a Key Vault Key in Azure?
+   azure-keyvault-keys  (pip3 install azure-keyvault-keys), used with azure-identity for credentials.
+   The key is created with KeyClient.create_key(name, key_type)
+   (or the shortcuts create_rsa_key / create_ec_key).
+
+4. What function do you use to retrieve a Secret from the Key Vault?
+   SecretClient.get_secret(name), from the azure-keyvault-secrets library.

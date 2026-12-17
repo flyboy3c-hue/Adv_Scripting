@@ -1,0 +1,7 @@
+Note: Dependent package 'charset-normalizer' contains 1 apps
+  - normalizer
+Note: Dependent package 'idna' contains 1 apps
+  - idna
+Note: Dependent package 'cffi' contains 1 apps
+  - cffi-gen-src
+

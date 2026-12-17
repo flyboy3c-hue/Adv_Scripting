@@ -3,3 +3,7 @@
 # Terraform state files
 *.tfstate
 *.tfstate.*
+
+# Python virtual environments
+.venv/
+__pycache__/
