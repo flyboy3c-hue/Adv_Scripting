@@ -1,3 +1,4 @@
+
 # Import the needed credential and management objects from the libraries.
 from azure.identity import AzureCliCredential
 # azure-mgmt-resource 26+ moved the client into the "resources" subpackage
@@ -75,10 +76,7 @@ poller = network_client.virtual_networks.begin_create_or_update(
     VNET_NAME,
     VirtualNetwork(
         location=LOCATION,
-        address_space=AddressSpace(address_prefixes=["10.0.0.0/16"]),
-        # Include the subnet so re-running the script doesn't try to delete it
-        # (Azure refuses with InUseSubnetCannotBeDeleted once the NIC uses it).
-        subnets=[Subnet(name=SUBNET_NAME, address_prefix="10.0.0.0/24")]
+        address_space=AddressSpace(address_prefixes=["10.0.0.0/16"])
     )
 )
 vnet_result = poller.result()
