@@ -76,7 +76,10 @@ poller = network_client.virtual_networks.begin_create_or_update(
     VNET_NAME,
     VirtualNetwork(
         location=LOCATION,
-        address_space=AddressSpace(address_prefixes=["10.0.0.0/16"])
+        address_space=AddressSpace(address_prefixes=["10.0.0.0/16"]),
+        # Include the subnet so re-running the script doesn't try to delete it
+        # (Azure refuses with InUseSubnetCannotBeDeleted once the NIC uses it).
+        subnets=[Subnet(name=SUBNET_NAME, address_prefix="10.0.0.0/24")]
     )
 )
 vnet_result = poller.result()
