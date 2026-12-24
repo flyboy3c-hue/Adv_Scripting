@@ -1,0 +1,39 @@
+!  ./.venv/Scripts/python.exe monitor_security.py
+Region: us-east-1
+======================================================================
+Scanning EC2 instances...
+======================================================================
+
+Instance i-0da2f292ed5d4bcb7 (Jeff-Server) - state: running
+  Security group: web-sg (sg-070eec9726e6d1075)
+
+Instance i-0bd609df9f49e5122 (jeff-web-server) - state: running
+  Security group: web-sg (sg-024172b5622d770e7)
+
+======================================================================
+Checking 2 security group(s) for SSH (port 22) open to the internet...
+======================================================================
+
+----------------------------------------------------------------------
+Security group: web-sg (sg-070eec9726e6d1075)
+  Used by: i-0da2f292ed5d4bcb7 (Jeff-Server)
+  Inbound rules:
+    tcp port 80            from 0.0.0.0/0
+    tcp port 22            from 0.0.0.0/0
+  ALERT: port 22 is OPEN TO THE INTERNET via rule 'tcp port 22' from 0.0.0.0/0
+  SUCCESS: removed internet access to port 22 from web-sg (sg-070eec9726e6d1075).
+
+----------------------------------------------------------------------
+Security group: web-sg (sg-024172b5622d770e7)
+  Used by: i-0bd609df9f49e5122 (jeff-web-server)
+  Inbound rules:
+    tcp port 80            from 0.0.0.0/0
+    tcp port 22            from sg-024172b5622d770e7
+  OK: port 22 is NOT open to the internet.
+
+======================================================================
+Done. Security groups checked: 2. Rules revoked: 1.
+======================================================================
+
+
+

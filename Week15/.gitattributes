@@ -1,0 +1,2 @@
+# The init script runs on Linux: keep LF line endings even with core.autocrlf=true
+*.sh text eol=lf
